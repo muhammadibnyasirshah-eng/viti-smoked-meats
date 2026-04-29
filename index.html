@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Viti Smoked Meats | 100% Zabiha Halal · Torrance, CA</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{
+      --black:#080808;
+      --dark:#111;
+      --charcoal:#1a1a1a;
+      --card:#202020;
+      --orange:#ff6200;
+      --amber:#e8a830;
+      --red:#cc2200;
+      --white:#f0ece4;
+      --gray:#777;
+      --lightgray:#aaa;
+    }
+    html{scroll-behavior:smooth}
+    body{
+      background:var(--black);
+      color:var(--white);
+      font-family:'Georgia',serif;
+      overflow-x:hidden;
+    }
+
+    /* ─── INTRO OVERLAY ─── */
+    #intro{
+      position:fixed;inset:0;z-index:9999;
+      background:#000;
+      display:flex;flex-direction:column;
+      align-items:center;justify-content:center;
+      transition:opacity 1.4s ease;
+    }
+    /* ── Video intro ── */
+    #intro-video{
+      position:absolute;
+      top:50%;left:50%;
+      transform:translate(-50%,-50%);
+      height:100%;
+      width:auto;
+      max-width:none;
+      object-fit:contain;
+      z-index:0;
+    }
+    #intro-dim{
+      position:absolute;inset:0;z-index:1;
+      background:linear-gradient(
+        to bottom,
+        rgba(0,0,0,.55) 0%,
+        rgba(0,0,0,.3) 40%,
+        rgba(0,0,0,.6) 100%
+      );
+    }
+    #three-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+
+    /* ── Brisket slab ── */
+    #brisket-wrap{
+      position:absolute;inset:0;
+      display:flex;align-items:center;justify-content:center;
+      pointer-events:none;z-index:2;
+    }
+    #brisket-slab{
+      position:relative;
+      width:clamp(260px,38vw,520px);
+      animation:slabFloat 5s ease-in-out infinite;
+      filter:
+        drop-shadow(0 30px 80px rgba(255,80,0,.35))
+        drop-shadow(0 0 120px rgba(200,40,0,.2));
+    }
+    #brisket-img{
+      width:100%;display:block;
+      border-radius:3px;
+      transform:perspective(900px) rotateX(10deg) rotateY(-6deg);
+      filter:brightness(.92) saturate(1.25);
+    }
+    @keyframes slabFloat{
+      0%,100%{transform:translateY(0) rotate(-1deg)}
+      50%{transform:translateY(-18px) rotate(1deg)}
+    }
+    /* drip strip at bottom edge of slab */
+    #drip-strip{
+      position:absolute;bottom:-2px;left:5%;right:5%;
+      height:4px;
+      background:linear-gradient(to right,
+        transparent 0%, rgba(120,20,0,.7) 15%,
+        rgba(160,30,0,.9) 30%, rgba(100,15,0,.8) 50%,
+        rgba(140,25,0,.9) 70%, rgba(110,18,0,.7) 85%, transparent 100%);
+      border-radius:0 0 4px 4px;
+    }
+    /* individual falling drops */
+    #juice-drops{position:absolute;inset:0;pointer-events:none;z-index:4}
+    .jdrop{
+      position:absolute;
+      border-radius:0 0 60% 60%;
+      background:linear-gradient(to bottom,
+        rgba(180,35,0,1), rgba(140,20,0,.85), rgba(80,10,0,.4), transparent);
+      animation:dropFall linear infinite;
+      transform-origin:top center;
+      filter:blur(.4px);
+    }
+    @keyframes dropFall{
+      0%  {transform:scaleY(0) translateY(0);opacity:1}
+      20% {transform:scaleY(1) translateY(0);opacity:.95}
+      75% {opacity:.6}
+      100%{transform:scaleY(1) translateY(65vh);opacity:0}
+    }
+    .intro-inner{
+      position:relative;z-index:10;
+      text-align:center;pointer-events:none;
+      padding:2rem;
+    }
+    .intro-eyebrow{
+      font-size:.7rem;letter-spacing:.55em;text-transform:uppercase;
+      color:var(--amber);margin-bottom:1.4rem;
+      opacity:0;animation:riseUp .9s ease 1.2s forwards;
+    }
+    .intro-logo{
+      font-size:clamp(3.5rem,11vw,9rem);
+      font-weight:900;text-transform:uppercase;
+      line-height:.85;letter-spacing:.03em;
+      text-shadow:0 0 80px rgba(255,98,0,.35);
+      opacity:0;animation:riseUp 1s ease .3s forwards;
+    }
+    .intro-logo em{color:var(--orange);font-style:normal}
+    .intro-city{
+      margin-top:1rem;font-size:.8rem;letter-spacing:.4em;
+      text-transform:uppercase;color:var(--gray);
+      opacity:0;animation:riseUp .9s ease 1.8s forwards;
+    }
+    #enter-btn{
+      margin-top:3rem;padding:1rem 3.5rem;
+      background:transparent;border:2px solid var(--orange);
+      color:var(--orange);font-family:'Georgia',serif;
+      font-size:.85rem;letter-spacing:.35em;text-transform:uppercase;
+      cursor:pointer;pointer-events:all;position:relative;z-index:10;
+      opacity:0;animation:riseUp .9s ease 2.4s forwards;
+      transition:background .3s,color .3s;
+    }
+    #enter-btn:hover{background:var(--orange);color:#000}
+    @keyframes riseUp{
+      from{opacity:0;transform:translateY(28px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+
+    /* ─── MAIN SITE ─── */
+    #site{opacity:0;transition:opacity 1s ease}
+    #site.show{opacity:1}
+
+    /* ─── NAV ─── */
+    nav{
+      position:fixed;top:0;left:0;right:0;z-index:500;
+      padding:1.4rem 3rem;
+      display:flex;justify-content:space-between;align-items:center;
+      background:linear-gradient(to bottom,rgba(0,0,0,.85),transparent);
+      backdrop-filter:blur(4px);
+      transition:background .4s ease,padding .4s ease,box-shadow .4s ease;
+    }
+    nav.nav-solid{
+      background:rgba(8,8,8,.96);
+      padding:1rem 3rem;
+      box-shadow:0 1px 0 rgba(255,98,0,.15);
+      backdrop-filter:blur(14px);
+    }
+    .nav-brand{
+      font-size:1.25rem;font-weight:900;
+      text-transform:uppercase;letter-spacing:.12em;
+    }
+    .nav-brand em{color:var(--orange);font-style:normal}
+    .nav-links{display:flex;gap:2.5rem;list-style:none}
+    .nav-links a{
+      color:var(--gray);text-decoration:none;
+      font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;
+      transition:color .25s;
+    }
+    .nav-links a:hover{color:var(--orange)}
+    .nav-cta{
+      padding:.6rem 1.6rem;border:1px solid var(--orange);
+      color:var(--orange);font-size:.72rem;letter-spacing:.25em;
+      text-transform:uppercase;text-decoration:none;
+      transition:background .25s,color .25s;
+    }
+    .nav-cta:hover{background:var(--orange);color:#000}
+
+    /* ─── HERO ─── */
+    #hero{
+      height:100vh;position:relative;
+      display:flex;align-items:center;justify-content:center;
+      overflow:hidden;
+    }
+    .hero-bg{
+      position:absolute;inset:0;
+      background:#0f0500;
+    }
+    .hero-bg::before{
+      content:'';position:absolute;inset:0;
+      background:radial-gradient(ellipse 80% 60% at 50% 80%,rgba(255,98,0,.18) 0%,transparent 70%);
+    }
+    .hero-bg::after{
+      content:'';position:absolute;inset:0;
+      background:linear-gradient(to bottom,rgba(0,0,0,.5) 0%,rgba(0,0,0,.2) 40%,rgba(0,0,0,.75) 100%);
+    }
+    /* Hero background image - replace with Instagram photo */
+    .hero-photo{
+      position:absolute;inset:0;
+      background:url('viti-images/hero-smoker.jpg') center/cover no-repeat;
+      opacity:.55;
+      filter:saturate(1.3) brightness(.8);
+    }
+    #hero-embers{position:absolute;inset:0;pointer-events:none}
+    .ember{
+      position:absolute;border-radius:50%;
+      background:radial-gradient(circle,#ff8800,#ff3300);
+      animation:emberFloat linear infinite;
+      pointer-events:none;
+    }
+    @keyframes emberFloat{
+      0%{transform:translateY(0) translateX(0);opacity:.85}
+      60%{opacity:.4}
+      100%{transform:translateY(-110vh) translateX(var(--drift));opacity:0}
+    }
+    .hero-content{
+      position:relative;z-index:5;
+      text-align:center;padding:2rem;
+      max-width:900px;
+    }
+    .hero-pill{
+      display:inline-flex;align-items:center;gap:.6rem;
+      background:rgba(255,98,0,.12);border:1px solid rgba(255,98,0,.35);
+      padding:.45rem 1.4rem;margin-bottom:2rem;
+      font-size:.68rem;letter-spacing:.4em;text-transform:uppercase;color:var(--amber);
+    }
+    .hero-title{
+      font-size:clamp(3rem,9vw,7.5rem);
+      font-weight:900;text-transform:uppercase;line-height:.88;
+      margin-bottom:1.8rem;
+    }
+    .hero-title .fire{color:var(--orange)}
+    .hero-sub{
+      font-size:clamp(.9rem,1.5vw,1.1rem);color:var(--lightgray);
+      max-width:480px;margin:0 auto 2.8rem;line-height:1.8;
+      letter-spacing:.04em;
+    }
+    .btn-row{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap}
+    .btn-fire{
+      padding:1rem 2.8rem;background:var(--orange);
+      color:#000;font-weight:700;font-size:.8rem;
+      letter-spacing:.25em;text-transform:uppercase;
+      text-decoration:none;transition:background .3s,transform .2s;
+      display:inline-block;
+    }
+    .btn-fire:hover{background:var(--amber);transform:translateY(-2px)}
+    .btn-ghost{
+      padding:1rem 2.8rem;border:1px solid rgba(255,255,255,.25);
+      color:var(--white);font-size:.8rem;letter-spacing:.25em;
+      text-transform:uppercase;text-decoration:none;
+      transition:border-color .3s,color .3s;display:inline-block;
+    }
+    .btn-ghost:hover{border-color:var(--orange);color:var(--orange)}
+    .scroll-down{
+      position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+      display:flex;flex-direction:column;align-items:center;gap:.6rem;
+      color:var(--gray);font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;
+    }
+    .scroll-line{
+      width:1px;height:55px;
+      background:linear-gradient(to bottom,var(--orange),transparent);
+      animation:pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:.4;transform:scaleY(.5)}}
+
+    /* ─── SHARED SECTION STYLES ─── */
+    .s-label{
+      font-size:.65rem;letter-spacing:.55em;text-transform:uppercase;
+      color:var(--orange);margin-bottom:.9rem;display:block;
+    }
+    .s-title{
+      font-size:clamp(2rem,5vw,3.8rem);
+      font-weight:900;text-transform:uppercase;line-height:.92;
+      margin-bottom:1.4rem;
+    }
+    .s-bar{width:52px;height:3px;background:var(--orange);margin-bottom:2.8rem}
+
+    /* ─── STORY ─── */
+    #story{
+      padding:7rem 3rem;
+      display:grid;grid-template-columns:1fr 1fr;gap:5rem;
+      align-items:center;max-width:1320px;margin:0 auto;
+    }
+    .story-body p{
+      color:var(--gray);line-height:1.95;font-size:.97rem;
+      margin-bottom:1.4rem;
+    }
+    .halal-tag{
+      display:inline-flex;align-items:center;gap:.55rem;
+      border:1px solid rgba(232,168,48,.35);
+      padding:.5rem 1.4rem;margin-top:.8rem;
+      font-size:.68rem;letter-spacing:.35em;text-transform:uppercase;
+      color:var(--amber);
+    }
+    .story-grid{
+      display:grid;grid-template-columns:1fr 1fr;gap:8px;
+    }
+    .story-img{
+      aspect-ratio:1;background:var(--charcoal);
+      overflow:hidden;position:relative;
+    }
+    .story-img:nth-child(2){margin-top:1.8rem}
+    .story-img:nth-child(4){margin-top:-1.8rem}
+    .story-img img{
+      width:100%;height:100%;object-fit:cover;
+      object-position:center center;
+      transition:transform .6s ease;
+      filter:brightness(.85) saturate(1.15);
+    }
+    .story-img:hover img{transform:scale(1.06)}
+    /* Fire gradient fallback if img missing */
+    .story-img .fallback{
+      position:absolute;inset:0;
+      display:flex;align-items:center;justify-content:center;
+      font-size:3rem;
+    }
+
+    /* ─── MENU ─── */
+    #menu{
+      padding:7rem 3rem;
+      background:var(--dark);
+    }
+    .menu-inner{max-width:1320px;margin:0 auto}
+    .menu-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+      gap:3px;
+    }
+    .menu-card{
+      background:var(--card);position:relative;overflow:hidden;
+      cursor:default;
+    }
+    .menu-card-img{
+      width:100%;aspect-ratio:16/10;
+      background:var(--charcoal);overflow:hidden;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .menu-card-img img{
+      width:100%;height:100%;object-fit:cover;
+      object-position:center 40%;
+      transition:transform .7s ease;
+      filter:brightness(.88) saturate(1.2);
+    }
+    .menu-card:hover .menu-card-img img{transform:scale(1.07)}
+    .menu-card-img .img-fallback{
+      position:absolute;inset:0;
+      display:flex;align-items:center;justify-content:center;
+      font-size:5rem;opacity:.18;
+    }
+    .menu-body{padding:1.8rem 2rem}
+    .menu-tag{
+      display:inline-block;background:rgba(255,98,0,.12);
+      border:1px solid rgba(255,98,0,.3);
+      color:var(--orange);font-size:.6rem;letter-spacing:.3em;
+      text-transform:uppercase;padding:.22rem .9rem;
+      margin-bottom:.8rem;
+    }
+    .menu-name{
+      font-size:1.5rem;font-weight:900;text-transform:uppercase;
+      margin-bottom:.6rem;letter-spacing:.04em;
+    }
+    .menu-desc{
+      color:var(--gray);font-size:.9rem;line-height:1.7;
+      margin-bottom:1.2rem;
+    }
+    .menu-price{
+      font-size:1.4rem;color:var(--orange);font-weight:700;
+      letter-spacing:.02em;
+    }
+    .menu-price.placeholder{
+      color:var(--gray);font-size:.8rem;
+      font-style:italic;font-weight:400;letter-spacing:.1em;
+    }
+    /* Catering note */
+    .catering-banner{
+      background:rgba(255,98,0,.07);border:1px solid rgba(255,98,0,.2);
+      padding:2rem 2.5rem;margin-top:3px;
+      display:flex;align-items:center;justify-content:space-between;
+      gap:2rem;flex-wrap:wrap;
+    }
+    .catering-banner h3{
+      font-size:1.2rem;font-weight:700;text-transform:uppercase;
+      letter-spacing:.05em;
+    }
+    .catering-banner p{color:var(--gray);font-size:.9rem;margin-top:.4rem}
+
+    /* ─── BUILD YOUR OWN ─── */
+    #build{
+      padding:8rem 3rem;
+      background:linear-gradient(135deg,#0b0400 0%,#180800 50%,#0b0400 100%);
+      position:relative;overflow:hidden;text-align:center;
+    }
+    #build::before{
+      content:'';position:absolute;inset:0;
+      background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(255,98,0,.09) 0%,transparent 70%);
+    }
+    #build::after{
+      content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+      background:linear-gradient(to right,transparent,rgba(255,98,0,.3),transparent);
+    }
+    .build-inner{position:relative;z-index:2;max-width:680px;margin:0 auto}
+    .build-inner .s-bar{margin:0 auto 2.8rem}
+    .build-sub{
+      color:var(--gray);line-height:1.9;font-size:.97rem;
+      margin-bottom:3rem;
+    }
+    .build-chips{
+      display:flex;flex-wrap:wrap;gap:.8rem;
+      justify-content:center;margin-bottom:3.5rem;
+    }
+    .chip{
+      padding:.6rem 1.6rem;
+      border:1px solid rgba(255,98,0,.35);
+      background:rgba(255,98,0,.05);
+      color:var(--white);font-size:.78rem;letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+    .wa-btn{
+      display:inline-flex;align-items:center;gap:.8rem;
+      padding:1.2rem 3.2rem;background:#25D366;
+      color:#fff;font-size:.9rem;font-weight:700;
+      letter-spacing:.22em;text-transform:uppercase;
+      text-decoration:none;
+      transition:background .3s,transform .25s;
+    }
+    .wa-btn:hover{background:#1db954;transform:translateY(-3px)}
+    .wa-btn svg{width:22px;height:22px;fill:#fff;flex-shrink:0}
+    .alt-contact{
+      margin-top:1.8rem;color:var(--gray);font-size:.82rem;letter-spacing:.1em;
+    }
+    .alt-contact a{color:var(--orange);text-decoration:none}
+    .alt-contact a:hover{text-decoration:underline}
+
+    /* ─── GALLERY ─── */
+    #gallery{background:var(--black);padding:7rem 0}
+    .gallery-head{padding:0 3rem 3rem}
+    .gallery-mosaic{
+      display:grid;
+      grid-template-columns:5fr 3fr 4fr;
+      grid-template-rows:300px 260px;
+      gap:4px;
+    }
+    .g-item{overflow:hidden;background:var(--charcoal);position:relative}
+    .g-item img{
+      width:100%;height:100%;object-fit:cover;
+      object-position:center 40%;
+      transition:transform .7s ease,filter .3s ease;
+      filter:brightness(.82) saturate(1.1);
+    }
+    .g-item:hover img{transform:scale(1.07);filter:brightness(1) saturate(1.4)}
+    .g-insta-link{
+      text-align:center;margin-top:2rem;
+      color:var(--gray);font-size:.8rem;letter-spacing:.25em;
+    }
+    .g-insta-link a{color:var(--orange);text-decoration:none}
+
+    /* ─── EVENTS ─── */
+    #events{
+      padding:7rem 3rem;
+      background:var(--charcoal);
+    }
+    .events-inner{max-width:1320px;margin:0 auto}
+    .events-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:1.5rem;
+    }
+    .ev-card{
+      padding:2rem 2rem 2rem 2.5rem;
+      background:var(--black);
+      border-left:3px solid var(--orange);
+      position:relative;overflow:hidden;
+    }
+    .ev-card::after{
+      content:'';position:absolute;top:0;right:0;bottom:0;
+      width:3px;background:linear-gradient(to bottom,transparent,rgba(255,98,0,.1));
+    }
+    .ev-date{
+      font-size:.68rem;letter-spacing:.35em;text-transform:uppercase;
+      color:var(--orange);margin-bottom:.5rem;display:block;
+    }
+    .ev-name{font-size:1.1rem;font-weight:700;margin-bottom:.5rem}
+    .ev-detail{color:var(--gray);font-size:.88rem;line-height:1.6}
+
+    /* ─── CONTACT ─── */
+    #contact{
+      padding:7rem 3rem;
+      display:grid;grid-template-columns:1fr 1.1fr;
+      gap:5rem;align-items:start;
+      max-width:1320px;margin:0 auto;
+    }
+    .contact-item{
+      display:flex;align-items:flex-start;gap:1.4rem;
+      margin-bottom:2.2rem;
+    }
+    .c-icon{
+      width:48px;height:48px;flex-shrink:0;
+      border:1px solid rgba(255,98,0,.3);
+      display:flex;align-items:center;justify-content:center;
+      font-size:1.1rem;color:var(--orange);
+    }
+    .c-label{
+      font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;
+      color:var(--orange);margin-bottom:.3rem;display:block;
+    }
+    .c-value{
+      font-size:.97rem;color:var(--white);text-decoration:none;
+      transition:color .25s;
+    }
+    .c-value:hover{color:var(--orange)}
+    .social-row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2.2rem}
+    .soc-btn{
+      padding:.65rem 1.5rem;border:1px solid rgba(255,255,255,.15);
+      color:var(--lightgray);font-size:.7rem;letter-spacing:.2em;
+      text-transform:uppercase;text-decoration:none;transition:all .25s;
+    }
+    .soc-btn:hover{border-color:var(--orange);color:var(--orange)}
+
+    /* Contact form */
+    .cf{display:flex;flex-direction:column;gap:.9rem}
+    .cf input,.cf textarea,.cf select{
+      background:var(--charcoal);border:1px solid rgba(255,255,255,.08);
+      color:var(--white);padding:1rem 1.4rem;
+      font-size:.93rem;font-family:'Georgia',serif;
+      transition:border-color .25s;width:100%;
+      -webkit-appearance:none;
+    }
+    .cf input::placeholder,.cf textarea::placeholder{color:var(--gray)}
+    .cf input:focus,.cf textarea:focus,.cf select:focus{
+      outline:none;border-color:rgba(255,98,0,.5);
+    }
+    .cf textarea{min-height:110px;resize:vertical}
+    .cf select{cursor:pointer;color:var(--gray)}
+    .cf select option{background:var(--charcoal)}
+    .cf .wa-btn{width:100%;justify-content:center}
+
+    /* ─── FOOTER ─── */
+    footer{
+      background:#000;padding:4rem 3rem 2.5rem;
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,.04);
+    }
+    .foot-logo{
+      font-size:2.2rem;font-weight:900;text-transform:uppercase;
+      letter-spacing:.08em;margin-bottom:.5rem;
+    }
+    .foot-logo em{color:var(--orange);font-style:normal}
+    .foot-tag{
+      color:var(--gray);font-size:.78rem;letter-spacing:.22em;
+      margin-bottom:2rem;line-height:1.9;
+    }
+    .foot-links{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+    .foot-links a{
+      padding:.55rem 1.3rem;border:1px solid rgba(255,255,255,.1);
+      color:var(--gray);font-size:.7rem;letter-spacing:.2em;
+      text-transform:uppercase;text-decoration:none;transition:all .25s;
+    }
+    .foot-links a:hover{border-color:var(--orange);color:var(--orange)}
+    .foot-copy{
+      margin-top:2.5rem;padding-top:1.5rem;
+      border-top:1px solid rgba(255,255,255,.04);
+      color:#444;font-size:.75rem;letter-spacing:.1em;
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal{
+      opacity:0;transform:translateY(36px);
+      transition:opacity .75s ease,transform .75s ease;
+    }
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .reveal-left{
+      opacity:0;transform:translateX(-50px);
+      transition:opacity .8s ease,transform .8s ease;
+    }
+    .reveal-left.visible{opacity:1;transform:translateX(0)}
+    .reveal-right{
+      opacity:0;transform:translateX(50px);
+      transition:opacity .8s ease,transform .8s ease;
+    }
+    .reveal-right.visible{opacity:1;transform:translateX(0)}
+    .reveal-scale{
+      opacity:0;transform:scale(.93);
+      transition:opacity .7s ease,transform .7s ease;
+    }
+    .reveal-scale.visible{opacity:1;transform:scale(1)}
+
+    /* ─── PARALLAX HERO ─── */
+    .hero-photo{
+      will-change:transform;
+      transition:none;
+    }
+
+    /* ─── TICKER ─── */
+    .ticker-wrap{
+      overflow:hidden;background:#0e0700;
+      border-top:1px solid rgba(255,98,0,.18);
+      border-bottom:1px solid rgba(255,98,0,.18);
+      padding:.65rem 0;white-space:nowrap;
+    }
+    .ticker-track{
+      display:inline-block;
+      animation:ticker 28s linear infinite;
+    }
+    .ticker-track:hover{animation-play-state:paused}
+    .ticker-item{
+      display:inline-block;
+      font-size:.68rem;letter-spacing:.45em;text-transform:uppercase;
+      color:var(--amber);padding:0 2.4rem;
+    }
+    .ticker-dot{
+      display:inline-block;color:var(--orange);
+      font-size:1rem;vertical-align:middle;
+    }
+    @keyframes ticker{
+      0%{transform:translateX(0)}
+      100%{transform:translateX(-50%)}
+    }
+
+    /* ─── PARALLAX SECTION IMAGES ─── */
+    .par-img{
+      overflow:hidden;position:relative;
+    }
+    .par-img img{
+      will-change:transform;
+      transition:none;
+    }
+
+    /* ─── PROCESS STEPS ─── */
+    .process-step{
+      display:flex;gap:1.5rem;align-items:flex-start;
+      padding:1.4rem 0;border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .process-step:last-child{border-bottom:none}
+    .step-num{
+      font-size:2rem;font-weight:900;color:rgba(255,98,0,.25);
+      line-height:1;flex-shrink:0;width:2.5rem;letter-spacing:-.02em;
+      transition:color .3s;
+    }
+    .process-step:hover .step-num{color:var(--orange)}
+    .step-title{
+      font-size:1rem;font-weight:700;text-transform:uppercase;
+      letter-spacing:.08em;margin-bottom:.4rem;
+    }
+    .step-desc{color:var(--gray);font-size:.88rem;line-height:1.7}
+
+    /* ─── SIDE CARDS ─── */
+    .side-card{background:var(--card);overflow:hidden}
+    .side-img{
+      width:100%;aspect-ratio:4/3;
+      background:var(--charcoal);overflow:hidden;
+      position:relative;
+    }
+    .side-img img{
+      width:100%;height:100%;object-fit:cover;
+      filter:brightness(.88) saturate(1.15);
+      transition:filter .5s ease, transform .5s ease;
+    }
+    .side-card:hover .side-img img{filter:brightness(1.05) saturate(1.3)}
+    .side-body{padding:1.2rem 1.4rem}
+    .side-name{
+      font-size:1rem;font-weight:700;text-transform:uppercase;
+      letter-spacing:.06em;margin-bottom:.35rem;
+    }
+    .side-desc{color:var(--gray);font-size:.82rem;line-height:1.6}
+
+    /* ─── RESPONSIVE ─── */
+    @media(max-width:900px){
+      nav{padding:1rem 1.5rem}
+      .nav-links,.nav-cta{display:none}
+      #story,#contact{grid-template-columns:1fr;gap:3rem}
+      .story-grid{grid-template-columns:1fr 1fr}
+      .story-img:nth-child(2),.story-img:nth-child(4){margin-top:0}
+      section,#story,#contact{padding:5rem 1.5rem}
+      .gallery-mosaic{
+        grid-template-columns:1fr 1fr;
+        grid-template-rows:220px repeat(3,180px);
+      }
+      .g-item:nth-child(1){grid-column:span 2}
+      .g-item:nth-child(6){grid-column:span 2}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════
+     INTRO OVERLAY
+═══════════════════════════════════════════════════ -->
+<div id="intro">
+  <!-- Full-screen video background -->
+  <video id="intro-video" autoplay muted loop playsinline>
+    <source src="viti-images/intro.mp4" type="video/mp4">
+  </video>
+
+  <!-- Dark smoke overlay on video -->
+  <div id="intro-dim"></div>
+
+  <!-- Three.js smoke + ember particles -->
+  <canvas id="three-canvas"></canvas>
+
+  <!-- CSS juice drips -->
+  <div id="juice-drops"></div>
+
+  <div class="intro-inner">
+    <p class="intro-eyebrow">100% Zabiha Halal &nbsp;·&nbsp; From the Islands to the Pit</p>
+    <h1 class="intro-logo">VITI<br><em>SMOKED</em><br>MEATS</h1>
+    <p class="intro-city">Torrance, California</p>
+    <button id="enter-btn" onclick="enterSite()">Enter the Pit &#8594;</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     MAIN SITE
+═══════════════════════════════════════════════════ -->
+<div id="site">
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-brand">VITI <em>SMOKED</em></div>
+    <ul class="nav-links">
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#build">Build Your Own</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="https://wa.me/13108637011?text=Hi%20Viti%20Smoked%20Meats!%20I%27d%20like%20to%20place%20an%20order." class="nav-cta" target="_blank">Order Now</a>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section id="hero">
+    <div class="hero-bg">
+      <div class="hero-photo" style="background-image:url('viti-images/hero-smoker.jpg');background-position:center 40%"></div>
+    </div>
+    <div id="hero-embers"></div>
+    <div class="hero-content">
+      <div class="hero-pill">🌙 100% Zabiha Halal Certified</div>
+      <h1 class="hero-title">
+        FROM THE<br>
+        ISLANDS<br>
+        TO THE <span class="fire">PIT</span>
+      </h1>
+      <p class="hero-sub">Slow-smoked meats with island soul. Based in Torrance — serving OC, Irvine &amp; the Valley. Tender, bold, and crafted with care — Viti Style.</p>
+      <div class="btn-row">
+        <a href="#menu" class="btn-fire">View the Menu</a>
+        <a href="#build" class="btn-ghost">Build Your Own</a>
+      </div>
+    </div>
+    <div class="scroll-down">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ─── TICKER ─── -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span class="ticker-item">100% Zabiha Halal</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Slow Smoked Brisket</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Dino Ribs</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Smash Burgers</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Smoked Wings</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Island Soul · Torrance CA</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Catering &amp; Events</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">OC · Irvine · The Valley</span><span class="ticker-dot">✦</span>
+      <!-- repeat for seamless loop -->
+      <span class="ticker-item">100% Zabiha Halal</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Slow Smoked Brisket</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Dino Ribs</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Smash Burgers</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Smoked Wings</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Island Soul · Torrance CA</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">Catering &amp; Events</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">OC · Irvine · The Valley</span><span class="ticker-dot">✦</span>
+    </div>
+  </div>
+
+  <!-- ─── STORY ─── -->
+  <div id="story">
+    <div class="story-body reveal-left">
+      <span class="s-label">Our Story</span>
+      <h2 class="s-title">From the Islands<br>to the Pit</h2>
+      <div class="s-bar"></div>
+      <p>Born from island roots and fueled by the fire of tradition, Viti Smoked Meats brings the soul of the Pacific to the smoke pits of Los Angeles. Every cut is carefully selected, seasoned with island-inspired spices, and slow-smoked to tender perfection.</p>
+      <p>We are proud to serve only 100% Zabiha Halal meats, ensuring every guest can enjoy our food with peace of mind. Based in Torrance and fired up to travel — we bring the pit to OC, Irvine, the Valley, and beyond.</p>
+      <p>From backyard BBQs to corporate functions, Viti Smoked Meats brings the feast to you. Catering is our passion, and every plate tells the story.</p>
+      <div class="halal-tag">🌙 &nbsp;100% Zabiha Halal</div>
+    </div>
+    <div class="story-grid reveal-right">
+      <div class="story-img reveal">
+        <div class="fallback">🔥</div>
+        <img src="viti-images/dino-ribs.jpg" alt="Dino Ribs" style="object-position:center 45%;" onerror="this.style.display='none'">
+      </div>
+      <div class="story-img reveal">
+        <div class="fallback">🥩</div>
+        <img src="viti-images/brisket-plate-1.jpg" alt="Brisket Plate" style="object-position:center 30%;" onerror="this.style.display='none'">
+      </div>
+      <div class="story-img reveal">
+        <div class="fallback">🍔</div>
+        <img src="viti-images/smash-burger.jpg" alt="Smash Burger" style="object-position:center 35%;" onerror="this.style.display='none'">
+      </div>
+      <div class="story-img reveal">
+        <div class="fallback">🔥</div>
+        <img src="viti-images/smoker.jpg" alt="The Smoker" style="object-position:center 50%;" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── BRISKET PROCESS ─── -->
+  <section id="process" style="padding:7rem 3rem;background:var(--black);">
+    <div style="max-width:1320px;margin:0 auto;">
+      <span class="s-label">Craft &amp; Process</span>
+      <h2 class="s-title">How We Make<br>Our Brisket</h2>
+      <div class="s-bar"></div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-bottom:5rem;">
+        <div style="position:relative;" class="reveal-left">
+          <div style="aspect-ratio:3/4;overflow:hidden;background:var(--charcoal);">
+            <img src="viti-images/brisket-plate-2.jpg" alt="Brisket" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:brightness(.88) saturate(1.2);">
+          </div>
+          <div style="position:absolute;bottom:-1.5rem;right:-1.5rem;width:160px;aspect-ratio:1;overflow:hidden;border:4px solid var(--black);">
+            <img src="viti-images/smoker.jpg" alt="Smoker" style="width:100%;height:100%;object-fit:cover;object-position:center 40%;filter:brightness(.85) saturate(1.2);">
+          </div>
+        </div>
+
+        <div>
+          <div class="process-step reveal">
+            <div class="step-num">01</div>
+            <div class="step-body">
+              <h4 class="step-title">Select the Cut</h4>
+              <p class="step-desc">We hand-pick only the finest 100% Zabiha Halal brisket from trusted suppliers. No shortcuts — quality starts here.</p>
+            </div>
+          </div>
+          <div class="process-step reveal">
+            <div class="step-num">02</div>
+            <div class="step-body">
+              <h4 class="step-title">Island Spice Rub</h4>
+              <p class="step-desc">Coated generously in our signature dry rub — salt, pepper, and island-inspired spices that set Viti apart from the rest.</p>
+            </div>
+          </div>
+          <div class="process-step reveal">
+            <div class="step-num">03</div>
+            <div class="step-body">
+              <h4 class="step-title">Rest Overnight</h4>
+              <p class="step-desc">We let the rub penetrate deep into the meat overnight. Real flavor takes time — we never rush this step.</p>
+            </div>
+          </div>
+          <div class="process-step reveal">
+            <div class="step-num">04</div>
+            <div class="step-body">
+              <h4 class="step-title">Low &amp; Slow on the Pit</h4>
+              <p class="step-desc">Into the smoker at 225°F over real hardwood for 12+ hours. The smoke ring doesn't lie — this is where the magic happens.</p>
+            </div>
+          </div>
+          <div class="process-step reveal">
+            <div class="step-num">05</div>
+            <div class="step-body">
+              <h4 class="step-title">Build the Perfect Bark</h4>
+              <p class="step-desc">That dark, crusty bark forms as smoke, heat, and spice fuse together. It's the crown of every great brisket.</p>
+            </div>
+          </div>
+          <div class="process-step reveal">
+            <div class="step-num">06</div>
+            <div class="step-body">
+              <h4 class="step-title">Rest, Slice &amp; Serve</h4>
+              <p class="step-desc">We rest the brisket to lock in the juices, then slice it fresh to order. Every plate tells the full story.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full-width brisket photo strip -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;">
+        <div style="aspect-ratio:4/3;overflow:hidden;background:var(--charcoal);">
+          <img src="viti-images/brisket-plate-3.jpg" alt="Brisket plate" style="width:100%;height:100%;object-fit:cover;object-position:center 35%;filter:brightness(.85) saturate(1.2);transition:transform .6s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+        </div>
+        <div style="aspect-ratio:4/3;overflow:hidden;background:var(--charcoal);">
+          <img src="viti-images/dino-ribs.jpg" alt="Cross section" style="width:100%;height:100%;object-fit:cover;object-position:center center;filter:brightness(.85) saturate(1.2);transition:transform .6s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+        </div>
+        <div style="aspect-ratio:4/3;overflow:hidden;background:var(--charcoal);">
+          <img src="viti-images/brisket-plate-1.jpg" alt="Brisket served" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:brightness(.85) saturate(1.2);transition:transform .6s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MENU ─── -->
+  <section id="menu">
+    <div class="menu-inner">
+      <span class="s-label">The Menu</span>
+      <h2 class="s-title">Smoked to<br>Perfection</h2>
+      <div class="s-bar"></div>
+      <div class="menu-grid">
+
+        <!-- BRISKET -->
+        <div class="menu-card reveal">
+          <div class="menu-card-img">
+            <div class="img-fallback">🔥</div>
+            <img src="viti-images/brisket-plate-2.jpg" alt="Smoked Brisket" style="object-position:center 25%;" onerror="this.style.display='none'">
+          </div>
+          <div class="menu-body">
+            <div class="menu-tag">Signature</div>
+            <h3 class="menu-name">Brisket</h3>
+            <p class="menu-desc">USDA Choice beef brisket, slow-smoked low and slow for 12+ hours. Tender, juicy, with the perfect bark and rich smoke ring.</p>
+            <div class="menu-price placeholder">Pricing coming soon</div>
+          </div>
+        </div>
+
+        <!-- DINO RIBS -->
+        <div class="menu-card reveal">
+          <div class="menu-card-img">
+            <div class="img-fallback">🥩</div>
+            <img src="viti-images/dino-ribs.jpg" alt="Dino Ribs" style="object-position:center 48%;" onerror="this.style.display='none'">
+          </div>
+          <div class="menu-body">
+            <div class="menu-tag">Fan Favorite</div>
+            <h3 class="menu-name">Dino Ribs</h3>
+            <p class="menu-desc">Massive beef short ribs, seasoned with our island spice blend and smoked until impossibly fall-off-the-bone tender.</p>
+            <div class="menu-price placeholder">Pricing coming soon</div>
+          </div>
+        </div>
+
+        <!-- SMASH BURGER -->
+        <div class="menu-card reveal">
+          <div class="menu-card-img">
+            <div class="img-fallback">🍔</div>
+            <img src="viti-images/smash-burger.jpg" alt="Smash Burger" style="object-position:center 35%;" onerror="this.style.display='none'">
+          </div>
+          <div class="menu-body">
+            <div class="menu-tag">Street Favorite</div>
+            <h3 class="menu-name">Smash Burger</h3>
+            <p class="menu-desc">Crispy-edged smashed patties stacked with our house sauce on a brioche bun. A crowd-stopper at every pop-up.</p>
+            <div class="menu-price placeholder">Pricing coming soon</div>
+          </div>
+        </div>
+
+        <!-- WINGS -->
+        <div class="menu-card reveal">
+          <div class="menu-card-img">
+            <div class="img-fallback">🍗</div>
+            <img src="viti-images/wings-1.jpg" alt="Smoked Wings" style="object-position:center 30%;" onerror="this.style.display='none'">
+          </div>
+          <div class="menu-body">
+            <div class="menu-tag">Island Style</div>
+            <h3 class="menu-name">Smoked Wings</h3>
+            <p class="menu-desc">Island-seasoned chicken wings slow-smoked over wood fire then finished to a sticky, caramelized glaze. A crowd-stopper every time.</p>
+            <div class="menu-price placeholder">Pricing coming soon</div>
+          </div>
+        </div>
+
+        <!-- SMOKED CHICKEN -->
+        <div class="menu-card reveal">
+          <div class="menu-card-img">
+            <div class="img-fallback">🍗</div>
+            <img src="viti-images/wings-2.jpg" alt="Smoked Chicken" style="object-position:center 40%;" onerror="this.style.display='none'">
+          </div>
+          <div class="menu-body">
+            <div class="menu-tag">Pit Special</div>
+            <h3 class="menu-name">Smoked Chicken</h3>
+            <p class="menu-desc">Whole chicken slow-smoked over hardwood with our signature island rub. Juicy, tender, and packed with smoky flavor from skin to bone.</p>
+            <div class="menu-price placeholder">Pricing coming soon</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SIDES SECTION -->
+      <div style="margin-top:3rem">
+        <span class="s-label" style="margin-bottom:.6rem">The Sides</span>
+        <h3 style="font-size:clamp(1.4rem,3vw,2rem);font-weight:900;text-transform:uppercase;margin-bottom:1.8rem">Every Plate Comes Loaded</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:3px;">
+
+          <!-- Mac & Cheese — bottom-center of plate-2 (large yellow mac) -->
+          <div class="side-card reveal">
+            <div class="side-img">
+              <img src="viti-images/brisket-plate-2.jpg" alt="Mac & Cheese"
+                style="object-position:center 93%; transform:scale(1.8); transform-origin:50% 50%;"
+                onerror="this.style.display='none'">
+            </div>
+            <div class="side-body">
+              <h4 class="side-name">Mac &amp; Cheese</h4>
+              <p class="side-desc">Creamy, golden, and made from scratch.</p>
+            </div>
+          </div>
+
+          <!-- Potato Salad — already a close-up shot -->
+          <div class="side-card reveal">
+            <div class="side-img">
+              <img src="viti-images/potato-salad.jpg" alt="Potato Salad"
+                style="object-position:center 35%; transform:scale(1.1); transform-origin:center 35%;"
+                onerror="this.style.display='none'">
+            </div>
+            <div class="side-body">
+              <h4 class="side-name">Potato Salad</h4>
+              <p class="side-desc">Chunky, creamy, and full of flavor.</p>
+            </div>
+          </div>
+
+          <!-- Cornbread — bottom-left orange square in plate-2 -->
+          <div class="side-card reveal">
+            <div class="side-img">
+              <img src="viti-images/brisket-plate-2.jpg" alt="Cornbread"
+                style="object-position:18% 84%; transform:scale(2); transform-origin:18% 50%;"
+                onerror="this.style.display='none'">
+            </div>
+            <div class="side-body">
+              <h4 class="side-name">Cornbread</h4>
+              <p class="side-desc">Soft, golden squares baked fresh.</p>
+            </div>
+          </div>
+
+          <!-- Baked Beans — top-right white bowl in plate-2 -->
+          <div class="side-card reveal">
+            <div class="side-img">
+              <img src="viti-images/brisket-plate-2.jpg" alt="Baked Beans"
+                style="object-position:75% 22%; transform:scale(2); transform-origin:75% 40%;"
+                onerror="this.style.display='none'">
+            </div>
+            <div class="side-body">
+              <h4 class="side-name">Baked Beans</h4>
+              <p class="side-desc">Slow-cooked with smoky depth.</p>
+            </div>
+          </div>
+
+          <!-- Coleslaw — right-center shredded cabbage in plate-3 -->
+          <div class="side-card reveal">
+            <div class="side-img">
+              <img src="viti-images/brisket-plate-3.jpg" alt="Coleslaw"
+                style="object-position:75% 42%; transform:scale(2.8); transform-origin:88% 45%;"
+                onerror="this.style.display='none'">
+            </div>
+            <div class="side-body">
+              <h4 class="side-name">Coleslaw</h4>
+              <p class="side-desc">Crisp, fresh, and perfectly dressed.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Catering bar -->
+      <div class="catering-banner reveal">
+        <div>
+          <h3>Catering & Events</h3>
+          <p>From backyard gatherings to corporate functions — we bring the pit to you.</p>
+        </div>
+        <a href="https://wa.me/13108637011?text=Hi!%20I'd%20like%20to%20book%20Viti%20Smoked%20Meats%20for%20catering." class="wa-btn" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Book Catering
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── BUILD YOUR OWN ─── -->
+  <section id="build">
+    <div class="build-inner">
+      <span class="s-label">Custom Order</span>
+      <h2 class="s-title">Build Your<br>Own Feast</h2>
+      <div class="s-bar"></div>
+      <p class="build-sub">
+        Want a custom spread? Pick your meats, quantities, and add-ons. We cater to your crew — from intimate backyard BBQs to large-scale corporate events. Just reach out and we'll make it happen, Viti Style.
+      </p>
+      <div class="build-chips">
+        <span class="chip">Brisket</span>
+        <span class="chip">Dino Ribs</span>
+        <span class="chip">Smoked Chicken</span>
+        <span class="chip">Smash Burger</span>
+        <span class="chip">Catering Packages</span>
+        <span class="chip">Corporate Events</span>
+        <span class="chip">Backyard BBQ</span>
+        <span class="chip">Pop-Up Events</span>
+        <span class="chip">Custom Orders</span>
+      </div>
+      <a href="https://wa.me/13108637011?text=Hi%20Viti%20Smoked%20Meats!%20I%27d%20like%20to%20build%20a%20custom%20order." class="wa-btn" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Contact Now via WhatsApp
+      </a>
+      <p class="alt-contact">
+        Or call us: <a href="tel:3108637011">310-863-7011</a>
+        &nbsp;·&nbsp;
+        <a href="mailto:vitismokedmeats@gmail.com">vitismokedmeats@gmail.com</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── GALLERY ─── -->
+  <section id="gallery">
+    <div class="gallery-head">
+      <span class="s-label">Fresh Off the Pit</span>
+      <h2 class="s-title">The Feed</h2>
+      <div class="s-bar"></div>
+    </div>
+    <div class="gallery-mosaic">
+      <div class="g-item"><img src="viti-images/smoker.jpg" alt="The Smoker" style="object-position:center 55%;"></div>
+      <div class="g-item"><img src="viti-images/wings-1.jpg" alt="Smoked Wings" style="object-position:center 30%;"></div>
+      <div class="g-item"><img src="viti-images/brisket-plate-3.jpg" alt="Brisket Plate" style="object-position:center 30%;"></div>
+      <div class="g-item"><img src="viti-images/wings-2.jpg" alt="Smoked Wings" style="object-position:center 35%;"></div>
+      <div class="g-item"><img src="viti-images/brisket-plate-2.jpg" alt="Brisket" style="object-position:center 25%;"></div>
+      <div class="g-item"><img src="viti-images/dino-ribs.jpg" alt="Dino Ribs" style="object-position:center 50%;filter:brightness(.92) saturate(1.2);"></div>
+    </div>
+    <p class="g-insta-link">
+      Follow us on Instagram:
+      <a href="https://www.instagram.com/viti_smokedmeats/" target="_blank">@viti_smokedmeats</a>
+    </p>
+  </section>
+
+  <!-- ─── EVENTS ─── -->
+  <section id="events">
+    <div class="events-inner">
+      <span class="s-label">Find Us</span>
+      <h2 class="s-title">Upcoming<br>Events</h2>
+      <div class="s-bar"></div>
+      <div class="events-grid">
+        <div class="ev-card reveal" style="border-left-color:#ff6200;background:rgba(255,98,0,.07);">
+          <span class="ev-date" style="color:#ff8c00;">🔥 This Saturday · May 3</span>
+          <h3 class="ev-name">ISOC Masjid @ Garden Grove</h3>
+          <p class="ev-detail">Smash Burgers · 12pm – 7pm<br>Islamic Society of Orange County<br>Garden Grove, CA</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ─── -->
+  <section style="padding:7rem 3rem;background:var(--dark)">
+    <div id="contact">
+      <div>
+        <span class="s-label">Get in Touch</span>
+        <h2 class="s-title">Contact<br>Us</h2>
+        <div class="s-bar"></div>
+
+        <div class="contact-item">
+          <div class="c-icon">📞</div>
+          <div>
+            <span class="c-label">Phone</span>
+            <a href="tel:3108637011" class="c-value">310-863-7011</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">✉️</div>
+          <div>
+            <span class="c-label">Email</span>
+            <a href="mailto:vitismokedmeats@gmail.com" class="c-value">vitismokedmeats@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">📍</div>
+          <div>
+            <span class="c-label">Location</span>
+            <span class="c-value">Torrance, CA · We travel to OC, Irvine &amp; the Valley</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">⏰</div>
+          <div>
+            <span class="c-label">Find Us</span>
+            <span class="c-value">Torrance · OC · Irvine · The Valley</span>
+          </div>
+        </div>
+
+        <div class="social-row">
+          <a href="https://www.instagram.com/viti_smokedmeats/" target="_blank" class="soc-btn">Instagram</a>
+          <a href="https://wa.me/13108637011" target="_blank" class="soc-btn">WhatsApp</a>
+          <a href="mailto:vitismokedmeats@gmail.com" class="soc-btn">Email</a>
+          <a href="tel:3108637011" class="soc-btn">Call Us</a>
+        </div>
+      </div>
+
+      <div>
+        <span class="s-label">Send a Message</span>
+        <h2 class="s-title" style="font-size:clamp(1.4rem,3vw,2rem);margin-bottom:1.4rem">We'll get back<br>to you quick</h2>
+        <div class="s-bar"></div>
+        <form class="cf" onsubmit="sendToWhatsApp(event)">
+          <input type="text" id="cf-name" placeholder="Your Name" required>
+          <input type="tel" id="cf-phone" placeholder="Your Phone Number">
+          <input type="email" id="cf-email" placeholder="Your Email">
+          <select id="cf-interest">
+            <option value="">What are you interested in?</option>
+            <option>Custom Order</option>
+            <option>Catering Inquiry</option>
+            <option>Event Booking</option>
+            <option>General Question</option>
+          </select>
+          <textarea id="cf-msg" placeholder="Tell us what you need — quantities, event date, location…"></textarea>
+          <button type="submit" class="wa-btn" style="border:none;cursor:pointer;width:100%;justify-content:center">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Send via WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <div class="foot-logo">VITI <em>SMOKED</em> MEATS</div>
+    <p class="foot-tag">
+      100% Zabiha Halal &nbsp;·&nbsp; Torrance, CA &nbsp;·&nbsp; Serving OC · Irvine · The Valley
+    </p>
+    <div class="foot-links">
+      <a href="https://www.instagram.com/viti_smokedmeats/" target="_blank">@viti_smokedmeats</a>
+      <a href="tel:3108637011">310-863-7011</a>
+      <a href="mailto:vitismokedmeats@gmail.com">Email Us</a>
+      <a href="https://wa.me/13108637011" target="_blank">WhatsApp</a>
+    </div>
+    <div class="foot-copy">© 2025 Viti Smoked Meats. All rights reserved.</div>
+  </footer>
+
+</div><!-- #site -->
+
+<!-- THREE.JS CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ════════════════════════════════════════════════════
+   THREE.JS — SMOKE + EMBER PARTICLES (background only)
+   Brisket is a plain HTML img — no texture loading needed
+════════════════════════════════════════════════════ */
+(function(){
+  const canvas = document.getElementById('three-canvas');
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0);
+
+  const scene  = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 300);
+  camera.position.set(0, 0, 30);
+
+  /* Smoke */
+  const SMOKE = 1400;
+  const sPos = new Float32Array(SMOKE*3);
+  const sCol = new Float32Array(SMOKE*3);
+  const sVel = [];
+  for(let i=0;i<SMOKE;i++){
+    sPos[i*3]   = (Math.random()-.5)*50;
+    sPos[i*3+1] = (Math.random()-.5)*40;
+    sPos[i*3+2] = (Math.random()-.5)*15 - 8;
+    sVel.push({x:(Math.random()-.5)*.03, y:.02+Math.random()*.055});
+    if(Math.random()<.2){
+      sCol[i*3]=1; sCol[i*3+1]=.2+Math.random()*.3; sCol[i*3+2]=0;
+    } else {
+      const g=.05+Math.random()*.18;
+      sCol[i*3]=g; sCol[i*3+1]=g; sCol[i*3+2]=g;
+    }
+  }
+  const sGeo = new THREE.BufferGeometry();
+  sGeo.setAttribute('position', new THREE.BufferAttribute(sPos,3));
+  sGeo.setAttribute('color',    new THREE.BufferAttribute(sCol,3));
+  scene.add(new THREE.Points(sGeo, new THREE.PointsMaterial({
+    size:.55, vertexColors:true, transparent:true, opacity:.55,
+    blending:THREE.AdditiveBlending, depthWrite:false
+  })));
+
+  /* Embers */
+  const EMBERS = 220;
+  const ePos = new Float32Array(EMBERS*3);
+  const eVel = [];
+  for(let i=0;i<EMBERS;i++){
+    ePos[i*3]  =(Math.random()-.5)*30;
+    ePos[i*3+1]=Math.random()*15-20;
+    ePos[i*3+2]=(Math.random()-.5)*12 - 5;
+    eVel.push({x:(Math.random()-.5)*.09, y:.06+Math.random()*.12});
+  }
+  const eGeo = new THREE.BufferGeometry();
+  eGeo.setAttribute('position', new THREE.BufferAttribute(ePos,3));
+  scene.add(new THREE.Points(eGeo, new THREE.PointsMaterial({
+    size:.18, color:0xff7700, transparent:true, opacity:.95,
+    blending:THREE.AdditiveBlending, depthWrite:false
+  })));
+
+  let t = 0;
+  function tick(){
+    if(document.getElementById('intro').style.display==='none') return;
+    requestAnimationFrame(tick);
+    t += 0.012;
+    for(let i=0;i<SMOKE;i++){
+      sPos[i*3]  +=sVel[i].x+Math.sin(t+i*.3)*.012;
+      sPos[i*3+1]+=sVel[i].y;
+      if(sPos[i*3+1]>22){sPos[i*3+1]=-22;sPos[i*3]=(Math.random()-.5)*50;}
+    }
+    sGeo.attributes.position.needsUpdate=true;
+    for(let i=0;i<EMBERS;i++){
+      ePos[i*3]  +=eVel[i].x+Math.sin(t*1.8+i)*.018;
+      ePos[i*3+1]+=eVel[i].y;
+      if(ePos[i*3+1]>18){ePos[i*3+1]=-18;ePos[i*3]=(Math.random()-.5)*30;}
+    }
+    eGeo.attributes.position.needsUpdate=true;
+    camera.position.x = Math.sin(t*.22)*2;
+    camera.position.y = Math.cos(t*.17)*1;
+    camera.lookAt(0,0,0);
+    renderer.render(scene, camera);
+  }
+  tick();
+
+  window.addEventListener('resize',()=>{
+    camera.aspect = window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+})();
+
+/* ════════════════════════════════════════════════════
+   CSS JUICE DRIPS — spawned on page load
+════════════════════════════════════════════════════ */
+(function spawnDrips(){
+  const wrap = document.getElementById('juice-drops');
+  // Spread 22 drops across the full screen
+  const count = 22;
+  for(let i = 0; i < count; i++){
+    const d = document.createElement('div');
+    d.className = 'jdrop';
+    const xPct = 2 + (i / (count-1)) * 96 + (Math.random()-0.5)*4;
+    const w = 4 + Math.random()*8;
+    const h = 60 + Math.random()*120;
+    const dur = 1.6 + Math.random()*2.8;
+    const delay = Math.random()*4;
+    // Start drops from random vertical positions so they're always in motion
+    const topPct = 5 + Math.random()*45;
+    d.style.cssText = `
+      left:${xPct}%;
+      width:${w}px;
+      height:${h}px;
+      animation-duration:${dur}s;
+      animation-delay:-${delay}s;
+      top:${topPct}%;
+    `;
+    wrap.appendChild(d);
+  }
+})();
+
+/* ════════════════════════════════════════════════════
+   ENTER SITE
+════════════════════════════════════════════════════ */
+function enterSite(){
+  const intro = document.getElementById('intro');
+  intro.style.opacity='0';
+  setTimeout(()=>{
+    intro.style.display='none';
+    document.getElementById('site').classList.add('show');
+    startHeroEmbers();
+  }, 1400);
+}
+
+/* ════════════════════════════════════════════════════
+   HERO CSS EMBERS
+════════════════════════════════════════════════════ */
+function startHeroEmbers(){
+  const wrap=document.getElementById('hero-embers');
+  function drop(){
+    const e=document.createElement('div');
+    e.className='ember';
+    const sz=2+Math.random()*5;
+    const drift=(Math.random()-.5)*80;
+    e.style.cssText=`
+      width:${sz}px;height:${sz}px;
+      left:${10+Math.random()*80}%;
+      bottom:${Math.random()*25}%;
+      --drift:${drift}px;
+      animation-duration:${3+Math.random()*5}s;
+      animation-delay:${Math.random()*2}s;
+    `;
+    wrap.appendChild(e);
+    setTimeout(()=>e.remove(), 9000);
+  }
+  setInterval(drop, 280);
+}
+
+/* ════════════════════════════════════════════════════
+   CONTACT FORM → WHATSAPP
+════════════════════════════════════════════════════ */
+function sendToWhatsApp(e){
+  e.preventDefault();
+  const name     = document.getElementById('cf-name').value.trim();
+  const phone    = document.getElementById('cf-phone').value.trim();
+  const interest = document.getElementById('cf-interest').value;
+  const msg      = document.getElementById('cf-msg').value.trim();
+  let text = `Hi Viti Smoked Meats! My name is ${name}.`;
+  if(phone) text += ` My number is ${phone}.`;
+  if(interest) text += ` I'm interested in: ${interest}.`;
+  if(msg) text += ` Details: ${msg}`;
+  window.open(`https://wa.me/13108637011?text=${encodeURIComponent(text)}`,'_blank');
+}
+
+/* ════════════════════════════════════════════════════
+   SCROLL REVEAL — all variants
+════════════════════════════════════════════════════ */
+const revealClasses = '.reveal,.reveal-left,.reveal-right,.reveal-scale';
+const io = new IntersectionObserver(entries=>{
+  entries.forEach(en=>{
+    if(en.isIntersecting){
+      en.target.classList.add('visible');
+      io.unobserve(en.target);
+    }
+  });
+},{threshold:.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll(revealClasses).forEach(el=>io.observe(el));
+
+/* ════════════════════════════════════════════════════
+   SCROLL EFFECTS — parallax + sticky nav
+════════════════════════════════════════════════════ */
+(function(){
+  const nav       = document.querySelector('nav');
+  const heroPic   = document.querySelector('.hero-photo');
+
+  function onScroll(){
+    const sy = window.scrollY;
+
+    /* Nav becomes solid after 80px */
+    if(sy > 80) nav.classList.add('nav-solid');
+    else        nav.classList.remove('nav-solid');
+
+    /* Hero parallax — background moves at 0.35x scroll speed */
+    if(heroPic && sy < window.innerHeight * 1.5){
+      heroPic.style.transform = 'translateY(' + (sy * 0.35) + 'px)';
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+
+/* ════════════════════════════════════════════════════
+   STAGGERED MENU CARD REVEALS
+════════════════════════════════════════════════════ */
+document.querySelectorAll('.menu-card').forEach((card,i)=>{
+  card.style.transitionDelay = (i * 0.12) + 's';
+});
+document.querySelectorAll('.side-card').forEach((card,i)=>{
+  card.style.transitionDelay = (i * 0.09) + 's';
+});
+</script>
+</body>
+</html>
